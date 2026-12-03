@@ -4,8 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>RigForge – Download</title>
+<title>RigForge – Guitar pedalboard &amp; amp sim for Windows</title>
+<meta name="description" content="A guitar pedalboard, amps and cabs for Windows. Standalone app and VST3 plugin.">
 <link rel="icon" type="image/png" href="favicon.png">
+
+<!-- link previews (Discord, WhatsApp, iMessage...) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="RigForge">
+<meta property="og:description" content="Guitar pedalboard, amps and cabs for Windows – standalone app and VST3 plugin.">
+<meta property="og:url" content="https://theofficialev.github.io/rigforge-site/">
+<meta property="og:image" content="https://theofficialev.github.io/rigforge-site/images/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#e0a04a">
+
 <style>
   :root {
     --bg: #0f1114; --panel: #171a1f; --border: #262a31; --text: #e4e7eb;
@@ -16,13 +29,13 @@
     margin: 0; background: radial-gradient(1200px 600px at 50% -10%, #1f232a 0%, var(--bg) 60%);
     color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
+  main { max-width: 960px; margin: 0 auto; padding: 56px 24px 72px; }
   header { text-align: center; }
-  header img { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 12px 40px rgba(0,0,0,.55); }
-  h1 { font-size: 44px; letter-spacing: .02em; margin: 20px 0 4px; }
+  header .logo { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 40px rgba(0,0,0,.55); }
+  h1 { font-size: 44px; letter-spacing: .02em; margin: 18px 0 4px; }
   .tagline { color: var(--dim); font-size: 18px; margin: 0; }
   .download {
-    display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 16px 30px;
+    display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; padding: 16px 30px;
     background: linear-gradient(180deg, var(--accent), var(--accent-dark)); color: #1a1206;
     font-weight: 700; font-size: 18px; text-decoration: none; border-radius: 12px;
     box-shadow: 0 8px 24px rgba(224,160,74,.25), inset 0 1px 0 rgba(255,255,255,.35);
@@ -31,36 +44,105 @@
   .download:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(224,160,74,.35), inset 0 1px 0 rgba(255,255,255,.35); }
   .download svg { width: 22px; height: 22px; }
   .meta { color: var(--dim); font-size: 14px; margin-top: 12px; }
+  .meta a { color: var(--dim); }
+
+  figure { margin: 0; }
+  .shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border);
+          box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .hero { margin-top: 44px; }
+  .gallery { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-top: 16px; align-items: start; }
+  figcaption { color: var(--dim); font-size: 14px; margin-top: 8px; text-align: center; }
+  @media (max-width: 700px) { .gallery { grid-template-columns: 1fr; } h1 { font-size: 36px; } }
+
   section {
-    margin-top: 40px; background: var(--panel); border: 1px solid var(--border);
+    margin-top: 32px; background: var(--panel); border: 1px solid var(--border);
     border-radius: 14px; padding: 24px 28px;
   }
   h2 { font-size: 20px; margin: 0 0 12px; }
   ol, ul { margin: 0; padding-left: 22px; }
   li { margin: 6px 0; }
   li::marker { color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px; }
   .grid div { color: var(--dim); }
   .grid b { color: var(--text); display: block; }
   kbd {
     background: #22262d; border: 1px solid #333842; border-bottom-width: 2px; border-radius: 5px;
     padding: 1px 6px; font: 13px/1.4 ui-monospace, Consolas, monospace; color: var(--text);
   }
+  a { color: var(--accent); }
+
+  .release-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .release-date { color: var(--dim); font-size: 14px; }
+  #notes { white-space: pre-line; color: var(--dim); margin: 4px 0 12px; }
+
+  details { border-top: 1px solid var(--border); padding: 10px 0; }
+  details:first-of-type { border-top: 0; padding-top: 0; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸"; color: var(--accent); display: inline-block; width: 18px; transition: transform .15s; }
+  details[open] summary::before { transform: rotate(90deg); }
+  details p, details ul { color: var(--dim); margin: 8px 0 4px 18px; }
+
   footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 40px; }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <img src="icon.png" alt="RigForge icon">
+    <img class="logo" src="icon.png" alt="RigForge icon">
     <h1>RigForge</h1>
     <p class="tagline">Guitar pedalboard, amps and cabs for Windows – standalone app and VST3 plugin</p>
-    <a class="download" id="download" href="RigForge-Setup-0.2.0.exe" download>
+    <a class="download" id="download" href="https://github.com/theofficialev/rigforge-site/releases/latest" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
       Download for Windows
     </a>
-    <div class="meta">Version <span id="ver">0.2.0</span> · Windows 10 / 11 (64-bit)</div>
+    <div class="meta">Version <span id="ver">0.2.0</span> · Windows 10 / 11 (64-bit) · <a href="#requirements">What you need</a></div>
   </header>
+
+  <figure class="hero">
+    <img class="shot" src="images/pedalboard.jpg" width="1600" height="798" alt="RigForge pedalboard with noise gate, compressor, amp head, cab, chorus, delay and reverb">
+  </figure>
+  <div class="gallery">
+    <figure>
+      <img class="shot" src="images/acoustic-board.jpg" width="1100" height="817" loading="lazy" alt="A smaller board with the rows fitted automatically">
+      <figcaption>Pedals fit the screen automatically – drag them into any order</figcaption>
+    </figure>
+    <figure>
+      <img class="shot" src="images/drive-and-amp.jpg" width="1100" height="467" loading="lazy" alt="Overdrive pedal and amp head close-up">
+      <figcaption>Pedals laid out like the real thing, plus amp heads and cabs</figcaption>
+    </figure>
+  </div>
+
+  <section>
+    <div class="release-head">
+      <h2 id="release-title">What's new</h2>
+      <span class="release-date" id="release-date"></span>
+    </div>
+    <p id="notes">Automatic update checks, amp head and speaker cab designs, auto input level.</p>
+    <a href="https://github.com/theofficialev/rigforge-site/releases">All versions and older downloads</a>
+  </section>
+
+  <section>
+    <h2>What's inside</h2>
+    <div class="grid">
+      <div><b>36 modelled pedals</b>Drives, fuzzes, modulation, delays, wah, pitch, EQ and reverbs</div>
+      <div><b>Amps &amp; cabs</b>7 amp models, dual cab with IR loading, Neural Amp Modeler captures</div>
+      <div><b>Pedalboard</b>Drag to reorder, auto-fitting rows, zoom, undo / redo</div>
+      <div><b>Practice tools</b>Tuner, backing-track player with slow-down and looping, drums and metronome</div>
+      <div><b>Presets</b>Factory presets, favourites and your own saved rigs</div>
+      <div><b>Stereo, VST3 &amp; updates</b>Stereo effects, the same rig in your DAW, and built-in update checks</div>
+    </div>
+  </section>
+
+  <section id="requirements">
+    <h2>What you need</h2>
+    <ul>
+      <li>A Windows 10 or 11 PC (64-bit). There's no Mac version yet.</li>
+      <li>An <b>audio interface</b> to plug your guitar into – e.g. a Focusrite Scarlett. A laptop's headphone/mic socket won't work well.</li>
+      <li><b>Headphones or studio monitors</b> plugged into the interface.</li>
+      <li>Optional: a DAW (Reaper, Ableton, Cubase, FL Studio…) if you want to use the VST3 plugin.</li>
+    </ul>
+  </section>
 
   <section>
     <h2>Install</h2>
@@ -74,41 +156,79 @@
   <section>
     <h2>First time you open it</h2>
     <ol>
-      <li>Go to <b>Options → Audio Settings</b> and choose your audio interface (e.g. a Focusrite Scarlett, using its ASIO driver for the lowest latency).</li>
-      <li>Untick <b>Mute audio input</b> – use headphones or monitors, not laptop speakers, to avoid feedback.</li>
+      <li>Go to <b>Options → Audio Settings</b> and choose your audio interface – use its <b>ASIO</b> driver if it has one, for the lowest delay.</li>
+      <li>Untick <b>Mute audio input</b> (only with headphones or monitors, to avoid feedback).</li>
       <li>Click <b>Auto</b> next to <b>IN</b> in the top bar and play for six seconds to set your input level.</li>
     </ol>
   </section>
 
   <section>
-    <h2>What's inside</h2>
-    <div class="grid">
-      <div><b>36 modelled pedals</b>Drives, fuzzes, modulation, delays, wah, pitch, EQ and reverbs</div>
-      <div><b>Amps &amp; cabs</b>7 amp models, dual cab with IR loading, Neural Amp Modeler captures</div>
-      <div><b>Pedalboard</b>Drag to reorder, auto-fitting rows, zoom, undo / redo</div>
-      <div><b>Practice tools</b>Tuner, backing-track player with slow-down and looping, drums and metronome</div>
-      <div><b>Presets</b>Factory presets, favourites and your own saved rigs</div>
-      <div><b>Stereo &amp; VST3</b>Stereo effects, and the same rig inside your DAW</div>
-    </div>
+    <h2>Troubleshooting</h2>
+    <details>
+      <summary>I can't hear anything</summary>
+      <ul>
+        <li>Check <b>Mute audio input</b> is unticked in <b>Options → Audio Settings</b>.</li>
+        <li>Make sure the right <b>input</b> and <b>output</b> devices are selected there, and click <b>Test</b> to hear a tone.</li>
+        <li>Pick the input your guitar is plugged into with the <b>Input</b> menu in the top bar, and turn up the gain knob on your interface a little.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>There's a delay between playing and hearing it</summary>
+      <ul>
+        <li>Set <b>Audio device type</b> to your interface's <b>ASIO</b> driver (Focusrite and most interfaces install one).</li>
+        <li>Lower the <b>Audio buffer size</b> – 64 or 128 samples is usually good. If you hear crackles, go one step higher.</li>
+        <li>The latency readout is in the bottom-right corner of the app.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Crackles or dropouts</summary>
+      <p>Raise the buffer size a step, close other audio apps, and plug laptops into power. The CPU readout in the bottom-right shows how hard RigForge is working.</p>
+    </details>
+    <details>
+      <summary>"Windows protected your PC" when installing</summary>
+      <p>That's Windows being cautious about apps that aren't code-signed. Click <b>More info</b>, then <b>Run anyway</b>.</p>
+    </details>
+    <details>
+      <summary>Where are my presets?</summary>
+      <p>In <kbd>Documents\RigForge Presets</kbd>. Copy that folder to move them to another PC – uninstalling or updating never deletes it.</p>
+    </details>
+    <details>
+      <summary>RigForge doesn't show up in my DAW</summary>
+      <p>Make sure the VST3 option was ticked when installing (just run the Setup again if not), then rescan plugins in your DAW. It's installed to <kbd>C:\Program Files\Common Files\VST3</kbd>.</p>
+    </details>
   </section>
 
   <section>
     <h2>Updating &amp; uninstalling</h2>
     <ul>
       <li>RigForge checks for updates when it starts and offers to install them for you. You can also download the latest Setup here and run it – it installs over the old version.</li>
-      <li>Uninstall from <b>Settings → Apps</b>. Your presets in <kbd>Documents\RigForge Presets</kbd> are kept.</li>
+      <li>Uninstall from <b>Settings → Apps</b>. Your presets are kept.</li>
     </ul>
   </section>
 
   <footer>RigForge · personal project</footer>
 </main>
+
 <script>
-  // always point the button at the newest release listed in version.json
+  // Point the button at the newest installer, and show the latest release notes
   fetch('version.json', { cache: 'no-store' })
     .then(r => r.json())
     .then(v => {
       document.getElementById('download').href = v.url;
       document.getElementById('ver').textContent = v.version;
+      if (v.notes) document.getElementById('notes').textContent = v.notes;
+      document.getElementById('release-title').textContent = "What's new in " + v.version;
+    })
+    .catch(() => {});
+
+  fetch('https://api.github.com/repos/theofficialev/rigforge-site/releases/latest')
+    .then(r => r.ok ? r.json() : null)
+    .then(rel => {
+      if (!rel) return;
+      if (rel.body && rel.body.trim()) document.getElementById('notes').textContent = rel.body.trim();
+      if (rel.published_at)
+        document.getElementById('release-date').textContent =
+          'Released ' + new Date(rel.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
     })
     .catch(() => {});
 </script>
