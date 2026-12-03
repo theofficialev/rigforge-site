@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
-  "url": "https://github.com/theofficialev/rigforge-site/releases/download/v0.2.0/RigForge-Setup-0.2.0.exe",
-  "notes": "Automatic update checks, amp head and speaker cab designs, auto input level."
+  "version": "0.3.0",
+  "url": "https://github.com/theofficialev/rigforge-site/releases/download/v0.3.0/RigForge-Setup-0.3.0.exe",
+  "notes": "New Studio tab: record guitar over backing tracks and drums, layer up to 8 tracks, loop takes, punch-in, re-amping, mixing and export."
 }
