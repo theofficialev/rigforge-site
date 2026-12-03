@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RigForge – Download</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root {
+    --bg: #0f1114; --panel: #171a1f; --border: #262a31; --text: #e4e7eb;
+    --dim: #8a919b; --accent: #e0a04a; --accent-dark: #b97a2a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: radial-gradient(1200px 600px at 50% -10%, #1f232a 0%, var(--bg) 60%);
+    color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 24px 72px; }
+  header { text-align: center; }
+  header img { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 12px 40px rgba(0,0,0,.55); }
+  h1 { font-size: 44px; letter-spacing: .02em; margin: 20px 0 4px; }
+  .tagline { color: var(--dim); font-size: 18px; margin: 0; }
+  .download {
+    display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 16px 30px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-dark)); color: #1a1206;
+    font-weight: 700; font-size: 18px; text-decoration: none; border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(224,160,74,.25), inset 0 1px 0 rgba(255,255,255,.35);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .download:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(224,160,74,.35), inset 0 1px 0 rgba(255,255,255,.35); }
+  .download svg { width: 22px; height: 22px; }
+  .meta { color: var(--dim); font-size: 14px; margin-top: 12px; }
+  section {
+    margin-top: 40px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 24px 28px;
+  }
+  h2 { font-size: 20px; margin: 0 0 12px; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  li::marker { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 24px; }
+  .grid div { color: var(--dim); }
+  .grid b { color: var(--text); display: block; }
+  kbd {
+    background: #22262d; border: 1px solid #333842; border-bottom-width: 2px; border-radius: 5px;
+    padding: 1px 6px; font: 13px/1.4 ui-monospace, Consolas, monospace; color: var(--text);
+  }
+  footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="RigForge icon">
+    <h1>RigForge</h1>
+    <p class="tagline">Guitar pedalboard, amps and cabs for Windows – standalone app and VST3 plugin</p>
+    <a class="download" id="download" href="RigForge-Setup-0.2.0.exe" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+      Download for Windows
+    </a>
+    <div class="meta">Version <span id="ver">0.2.0</span> · Windows 10 / 11 (64-bit)</div>
+  </header>
+
+  <section>
+    <h2>Install</h2>
+    <ol>
+      <li>Run the <b>RigForge Setup</b> file you downloaded. If your browser says the file isn't commonly downloaded, choose <b>Keep</b>.</li>
+      <li>If Windows shows "Windows protected your PC", click <b>More info</b> → <b>Run anyway</b> (the app isn't code-signed).</li>
+      <li>Follow the installer. Leave <b>Install the VST3 plugin</b> ticked if you want to use RigForge in a DAW.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>First time you open it</h2>
+    <ol>
+      <li>Go to <b>Options → Audio Settings</b> and choose your audio interface (e.g. a Focusrite Scarlett, using its ASIO driver for the lowest latency).</li>
+      <li>Untick <b>Mute audio input</b> – use headphones or monitors, not laptop speakers, to avoid feedback.</li>
+      <li>Click <b>Auto</b> next to <b>IN</b> in the top bar and play for six seconds to set your input level.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>What's inside</h2>
+    <div class="grid">
+      <div><b>36 modelled pedals</b>Drives, fuzzes, modulation, delays, wah, pitch, EQ and reverbs</div>
+      <div><b>Amps &amp; cabs</b>7 amp models, dual cab with IR loading, Neural Amp Modeler captures</div>
+      <div><b>Pedalboard</b>Drag to reorder, auto-fitting rows, zoom, undo / redo</div>
+      <div><b>Practice tools</b>Tuner, backing-track player with slow-down and looping, drums and metronome</div>
+      <div><b>Presets</b>Factory presets, favourites and your own saved rigs</div>
+      <div><b>Stereo &amp; VST3</b>Stereo effects, and the same rig inside your DAW</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Updating &amp; uninstalling</h2>
+    <ul>
+      <li>RigForge checks for updates when it starts and offers to install them for you. You can also download the latest Setup here and run it – it installs over the old version.</li>
+      <li>Uninstall from <b>Settings → Apps</b>. Your presets in <kbd>Documents\RigForge Presets</kbd> are kept.</li>
+    </ul>
+  </section>
+
+  <footer>RigForge · personal project</footer>
+</main>
+<script>
+  // always point the button at the newest release listed in version.json
+  fetch('version.json', { cache: 'no-store' })
+    .then(r => r.json())
+    .then(v => {
+      document.getElementById('download').href = v.url;
+      document.getElementById('ver').textContent = v.version;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
