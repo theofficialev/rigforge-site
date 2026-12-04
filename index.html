@@ -83,6 +83,15 @@
   details[open] summary::before { transform: rotate(90deg); }
   details p, details ul { color: var(--dim); margin: 8px 0 4px 18px; }
 
+  .note { color: var(--dim); margin: 0 0 12px; }
+  .note.small { font-size: 13px; margin: 12px 0 0; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { text-align: left; color: var(--text); font-weight: 600; padding: 6px 10px 8px 0; border-bottom: 1px solid var(--border); }
+  td { color: var(--dim); padding: 7px 10px 7px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  td:first-child { color: var(--text); white-space: nowrap; font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+
   footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 40px; }
 </style>
 </head>
@@ -129,9 +138,40 @@
       <div><b>Amps &amp; cabs</b>7 amp models, dual cab with IR loading, Neural Amp Modeler captures</div>
       <div><b>Pedalboard</b>Drag to reorder, auto-fitting rows, zoom, undo / redo</div>
       <div><b>Practice tools</b>Tuner, backing-track player with slow-down and looping, drums and metronome</div>
-      <div><b>Presets</b>Factory presets, favourites and your own saved rigs</div>
+      <div><b>20 presets</b>Factory sounds inspired by famous players, plus favourites and your own saved rigs</div>
       <div><b>Stereo, VST3 &amp; updates</b>Stereo effects, the same rig in your DAW, and built-in update checks</div>
     </div>
+  </section>
+
+  <section id="presets">
+    <h2>Factory presets</h2>
+    <p class="note">Twenty ready-made sounds to start from. Hover over the preset name in the app to see these notes too.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Preset</th><th>Sound</th><th>Inspired by</th></tr>
+        <tr><td>01 Clean Shimmer</td><td>Sparkly clean tone with chorus, delay and a big reverb.</td><td></td></tr>
+        <tr><td>02 Blues Drive</td><td>Mid-boost overdrive into a lightly crunchy amp.</td><td>Classic blues rock</td></tr>
+        <tr><td>03 Classic Rock</td><td>Transparent drive into a hot British amp with a touch of delay.</td><td>70s/80s rock</td></tr>
+        <tr><td>04 Fuzz Lead</td><td>Thick, sustaining fuzz with analog delay for singing leads.</td><td></td></tr>
+        <tr><td>05 Modern Metal</td><td>Boosted, tight high gain for modern metal rhythm.</td><td></td></tr>
+        <tr><td>06 Acoustic Strum</td><td>Acoustic simulation with compression, light chorus and reverb.</td><td></td></tr>
+        <tr><td>07 Floating Fuzz Solo</td><td>Big fuzz, long echo and a loud clean amp.</td><td>David Gilmour &ndash; &ldquo;Comfortably Numb&rdquo;</td></tr>
+        <tr><td>08 Sunset Strip Lead</td><td>A hot British amp pushed by an overdrive.</td><td>Slash, late-80s hard rock</td></tr>
+        <tr><td>09 Grunge Anthem</td><td>Hard-clipping distortion; switch the chorus on for the verses.</td><td>Nirvana</td></tr>
+        <tr><td>10 Rock n Roll Crunch</td><td>No pedals, just a cranked British amp.</td><td>AC/DC</td></tr>
+        <tr><td>11 Psychedelic Fuzz &amp; Vibe</td><td>Germanium fuzz, a throbbing vibe and a wah.</td><td>Jimi Hendrix</td></tr>
+        <tr><td>12 Dotted Eighth Echoes</td><td>Chiming amp with dotted-eighth echoes (about 126 BPM).</td><td>The Edge &ndash; &ldquo;Where the Streets Have No Name&rdquo;</td></tr>
+        <tr><td>13 Thrash Rhythm</td><td>Boosted, tight, scooped high gain.</td><td>Metallica</td></tr>
+        <tr><td>14 Texas Blues</td><td>Overdrive into a big clean amp with spring reverb.</td><td>Stevie Ray Vaughan, John Mayer</td></tr>
+        <tr><td>15 Disco Funk Rhythm</td><td>Squashed, bright and dry funk rhythm.</td><td>Nile Rodgers &ndash; &ldquo;Get Lucky&rdquo;</td></tr>
+        <tr><td>16 Shoegaze Wall</td><td>Fuzz, chorus and a huge shimmer reverb.</td><td>My Bloody Valentine, Slowdive</td></tr>
+        <tr><td>17 Surf Spring</td><td>Bright clean amp drenched in spring reverb.</td><td>Dick Dale &ndash; &ldquo;Misirlou&rdquo;</td></tr>
+        <tr><td>18 Whammy Riff</td><td>Rock the treadle for octave-up squeals.</td><td>Tom Morello</td></tr>
+        <tr><td>19 Bedroom Indie</td><td>Edge-of-break-up crunch, light chorus and a soft plate.</td><td>beabadoobee, Clairo</td></tr>
+        <tr><td>20 Brown Sound</td><td>Phaser into a cranked British amp with plate reverb.</td><td>Eddie Van Halen</td></tr>
+      </table>
+    </div>
+    <p class="note small">Artist and song names are only used to describe the style each preset aims for. RigForge isn't affiliated with or endorsed by any of them.</p>
   </section>
 
   <section id="requirements">

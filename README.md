@@ -23,8 +23,35 @@ Run the `RigForge-Setup-x.y.z.exe` file. If Windows shows *"Windows protected yo
 - **Amps & cabs** – 7 amp models, dual cab with IR loading, Neural Amp Modeler captures
 - **Pedalboard** – drag to reorder, auto-fitting rows, zoom, undo / redo
 - **Practice tools** – tuner, backing-track player with slow-down and A/B looping, drum patterns and metronome
-- **Presets** – factory presets, favourites and your own saved rigs
+- **20 presets** – factory sounds inspired by famous players, plus favourites and your own saved rigs
 - **Stereo output, VST3 plugin and automatic update checks**
+
+## Factory presets
+
+| Preset | Sound | Inspired by |
+| --- | --- | --- |
+| 01 Clean Shimmer | Sparkly clean tone with chorus, delay and a big reverb. |  |
+| 02 Blues Drive | Mid-boost overdrive into a lightly crunchy amp. | Classic blues rock |
+| 03 Classic Rock | Transparent drive into a hot British amp with a touch of delay. | 70s/80s rock |
+| 04 Fuzz Lead | Thick, sustaining fuzz with analog delay for singing leads. |  |
+| 05 Modern Metal | Boosted, tight high gain for modern metal rhythm. |  |
+| 06 Acoustic Strum | Acoustic simulation with compression, light chorus and reverb. |  |
+| 07 Floating Fuzz Solo | Big fuzz, long echo and a loud clean amp. | David Gilmour – “Comfortably Numb” |
+| 08 Sunset Strip Lead | A hot British amp pushed by an overdrive. | Slash, late-80s hard rock |
+| 09 Grunge Anthem | Hard-clipping distortion; switch the chorus on for the verses. | Nirvana |
+| 10 Rock n Roll Crunch | No pedals, just a cranked British amp. | AC/DC |
+| 11 Psychedelic Fuzz & Vibe | Germanium fuzz, a throbbing vibe and a wah. | Jimi Hendrix |
+| 12 Dotted Eighth Echoes | Chiming amp with dotted-eighth echoes (about 126 BPM). | The Edge – “Where the Streets Have No Name” |
+| 13 Thrash Rhythm | Boosted, tight, scooped high gain. | Metallica |
+| 14 Texas Blues | Overdrive into a big clean amp with spring reverb. | Stevie Ray Vaughan, John Mayer |
+| 15 Disco Funk Rhythm | Squashed, bright and dry funk rhythm. | Nile Rodgers – “Get Lucky” |
+| 16 Shoegaze Wall | Fuzz, chorus and a huge shimmer reverb. | My Bloody Valentine, Slowdive |
+| 17 Surf Spring | Bright clean amp drenched in spring reverb. | Dick Dale – “Misirlou” |
+| 18 Whammy Riff | Rock the treadle for octave-up squeals. | Tom Morello |
+| 19 Bedroom Indie | Edge-of-break-up crunch, light chorus and a soft plate. | beabadoobee, Clairo |
+| 20 Brown Sound | Phaser into a cranked British amp with plate reverb. | Eddie Van Halen |
+
+Hover over the preset name in the app to see these notes. Artist and song names only describe the style each preset aims for; RigForge isn't affiliated with or endorsed by any of them.
 
 ## Getting started
 
