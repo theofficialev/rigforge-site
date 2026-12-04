@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
-  "url": "https://github.com/theofficialev/rigforge-site/releases/download/v0.3.0/RigForge-Setup-0.3.0.exe",
-  "notes": "New Studio tab: record guitar over backing tracks and drums, layer up to 8 tracks, loop takes, punch-in, re-amping, mixing and export."
+  "version": "0.3.1",
+  "url": "https://github.com/theofficialev/rigforge-site/releases/download/v0.3.1/RigForge-Setup-0.3.1.exe",
+  "notes": "ASIO support for much lower delay with audio interfaces like the Focusrite Scarlett (Options > Audio Settings > ASIO)."
 }
