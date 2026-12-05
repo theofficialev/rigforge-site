@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
-  "url": "https://github.com/theofficialev/rigforge-site/releases/download/v0.4.0/RigForge-Setup-0.4.0.exe",
-  "notes": "Studio: recordings line up with the backing track automatically, track level meters with clip warnings, clip fades, song end marker, nudge, crash-safe recording and louder exports. Plus a Help menu with Check for updates."
+  "version": "0.4.1",
+  "url": "https://github.com/theofficialev/rigforge-site/releases/download/v0.4.1/RigForge-Setup-0.4.1.exe",
+  "notes": "New tuner: pick a target tuning (Drop D, Eb Standard, DADGAD, open tunings, 7-string, bass) or type your own, plus string lock and an adjustable A4 reference."
 }
