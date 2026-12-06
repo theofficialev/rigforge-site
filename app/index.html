@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>RigForge Tuner</title>
+<meta name="description" content="Guitar tuner in your browser – works on iPhone, Android and computers.">
+<meta name="theme-color" content="#121212">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tuner">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="RigForge Tuner – in your browser">
+<meta property="og:description" content="A guitar tuner that runs in any phone browser, iPhone included.">
+<meta property="og:image" content="https://theofficialev.github.io/rigforge-site/images/tuner-preview.jpg">
+<style>
+  :root { --bg:#121212; --panel:#1e1e1e; --border:#333; --text:#fff; --dim:#6b6b6b; --accent:#ff8a3d; --good:#3ddc84; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height: 100vh;
+         padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  body.noscroll { overflow: hidden; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:disabled { opacity: .35; cursor: default; }
+  #app { max-width: 480px; margin: 0 auto; padding: 16px 18px 24px; display: flex; flex-direction: column; align-items: center; }
+
+  .top { display: flex; width: 100%; gap: 8px; align-items: center; }
+  .pill { border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; color: var(--accent); }
+  #tuning-btn { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .icon-btn { font-size: 26px; width: 44px; height: 44px; color: var(--accent); }
+  .bar { display: flex; width: 100%; align-items: center; margin-top: 6px; }
+  .bar .pm { width: 40px; height: 40px; font-size: 22px; color: var(--accent); }
+  .bar .val { font-size: 15px; min-width: 64px; text-align: center; }
+  .spacer { flex: 1; }
+  .chip { border: 1px solid var(--border); border-radius: 999px; padding: 7px 16px; font-size: 14px; opacity: .8; }
+  .chip.on { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); opacity: 1; }
+  .chip + .chip { margin-left: 8px; }
+
+  /* switch */
+  .switch { position: relative; display: inline-block; width: 50px; height: 30px; flex: none; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .switch span { position: absolute; inset: 0; border-radius: 30px; background: var(--border); transition: .2s; }
+  .switch span::before { content: ""; position: absolute; width: 24px; height: 24px; left: 3px; top: 3px; border-radius: 50%; background: var(--text); transition: .2s; }
+  .switch input:checked + span { background: var(--accent); }
+  .switch input:checked + span::before { transform: translateX(20px); background: var(--bg); }
+  .lbl { font-size: 14px; margin-right: 8px; }
+
+  #readout { text-align: center; margin-top: 18px; color: var(--state); }
+  #note { font-size: 96px; font-weight: 700; line-height: 1; }
+  #octave { font-size: 28px; opacity: .7; margin-left: 2px; }
+  #status { font-size: 18px; margin-top: 8px; }
+  #cents { font-size: 14px; color: var(--text); opacity: .6; margin-top: 2px; }
+  #hz { font-size: 13px; color: var(--dim); }
+
+  #needle { width: 100%; margin-top: 10px; overflow: visible; }
+  #needle .scale { fill: none; stroke: var(--border); stroke-width: 9; stroke-linecap: round; }
+  #needle .zone { fill: none; stroke: var(--good); stroke-opacity: .55; stroke-width: 9; }
+  #needle .tick { stroke: var(--dim); stroke-width: 1.5; }
+  #needle .tick0 { stroke: var(--text); stroke-width: 2.5; }
+  #needle .hand { stroke: var(--state); stroke-width: 4; stroke-linecap: round; }
+  #needle .hub { fill: var(--state); }
+  #strobe-box { width: 100%; margin-top: 14px; }
+  #strobe { width: 100%; height: 170px; display: block; }
+  .legend { display: flex; justify-content: space-between; color: var(--dim); font-size: 12px; margin-top: 6px; }
+
+  #strings-area { width: 100%; margin-top: 18px; text-align: center; }
+  #strings { display: flex; justify-content: space-evenly; }
+  .string { position: relative; width: 46px; height: 46px; border-radius: 50%; background: var(--panel);
+            border: 2px solid var(--border); font-size: 16px; opacity: .85; }
+  .string.tuned { border-color: var(--good); background: color-mix(in srgb, var(--good) 15%, var(--panel)); }
+  .string.lit { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 25%, var(--panel)); font-weight: 700; opacity: 1; }
+  .string.locked { border-color: var(--text); opacity: 1; }
+  .string.tuned::after { content: ""; position: absolute; top: -5px; right: -5px; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--good) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.5l2.6 2.6L13 6.5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  #hint { color: var(--dim); font-size: 12px; margin-top: 10px; }
+  #hint.done { color: var(--good); font-size: 16px; }
+  .actions { display: flex; gap: 10px; margin-top: 14px; justify-content: center; }
+  .outline { border: 1px solid var(--border); border-radius: 999px; padding: 9px 18px; color: var(--accent); font-size: 15px; }
+
+  #start-box { width: 100%; text-align: center; margin: 22px 0 4px; }
+  #start { background: var(--accent); color: var(--bg); font-weight: 700; font-size: 18px; padding: 14px 34px; border-radius: 14px; }
+  #start-msg { color: var(--dim); font-size: 13px; margin-top: 10px; }
+  .inactive { pointer-events: none; opacity: .4; }
+
+  /* pop-up sheets */
+  .sheet { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
+  .sheet[hidden] { display: none; }
+  .card { background: var(--panel); border-radius: 20px; width: 100%; max-width: 440px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; }
+  .card.full { max-width: 520px; height: 92vh; max-height: none; background: var(--bg); border: 1px solid var(--border); }
+  .card header { display: flex; align-items: center; padding: 16px 20px 8px; }
+  .card header h2 { margin: 0; font-size: 21px; flex: 1; }
+  .card header button { color: var(--accent); font-size: 16px; padding: 4px; }
+  .card .body { overflow-y: auto; padding-bottom: 14px; }
+  .row { display: flex; width: 100%; align-items: center; text-align: left; padding: 10px 20px; gap: 12px; }
+  .row.selected { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+  .row .rt { flex: 1; display: flex; flex-direction: column; }
+  .row b { font-weight: 400; font-size: 16px; }
+  .row small { color: var(--dim); font-size: 12px; }
+  .row.highlight b { color: var(--accent); }
+  .row .check { color: var(--accent); font-size: 18px; }
+  .group { color: var(--dim); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 14px 20px 2px; }
+  .swatch { display: inline-flex; gap: 5px; padding: 6px 8px; border-radius: 10px; border: 1px solid var(--border); }
+  .swatch i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+  .setting { display: flex; align-items: center; padding: 8px 20px; gap: 12px; }
+  .setting .rt { flex: 1; } .setting small { display: block; color: var(--dim); font-size: 12px; }
+  #custom-colours { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 6px 20px 4px; }
+  #custom-colours label { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: var(--dim); gap: 4px; }
+  #custom-colours input { width: 44px; height: 32px; border: 1px solid var(--border); border-radius: 8px; background: none; padding: 0; }
+  .meter { position: relative; height: 12px; border-radius: 6px; background: var(--panel); margin: 8px 20px 4px; overflow: hidden; border: 1px solid var(--border); }
+  #meter-fill { height: 100%; background: var(--dim); width: 0; }
+  #meter-fill.over { background: var(--good); }
+  #meter-gate { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--text); }
+  .slider { display: flex; align-items: center; gap: 8px; padding: 0 20px; color: var(--dim); font-size: 12px; }
+  .slider input { flex: 1; accent-color: var(--accent); }
+  .about { color: var(--dim); font-size: 12px; padding: 18px 20px 6px; }
+  .about a { color: var(--accent); }
+
+  #custom .body { padding: 4px 20px 0; }
+  #custom-input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin-top: 10px; }
+  #custom-msg { font-size: 14px; margin: 8px 0 4px; min-height: 1.4em; }
+  #custom-msg.ok { color: var(--good); } #custom-msg.err { color: var(--accent); }
+  .btns { display: flex; justify-content: flex-end; gap: 10px; padding: 10px 20px 18px; }
+  .btns button { color: var(--accent); padding: 8px 12px; }
+
+  #intonation .body { padding: 0 20px 20px; }
+  #into-strings { display: flex; justify-content: space-evenly; margin: 14px 0; }
+  .into-col { display: flex; flex-direction: column; align-items: center; }
+  .into-col small { font-size: 12px; } .good { color: var(--good); } .off { color: var(--accent); }
+  .step-card { background: var(--panel); border-radius: 16px; padding: 18px; text-align: center; }
+  #into-live { font-size: 18px; margin-top: 14px; }
+  .progress { height: 8px; border-radius: 4px; background: var(--border); margin-top: 10px; overflow: hidden; }
+  #into-bar { height: 100%; width: 0; background: var(--accent); }
+  #into-big { font-size: 28px; font-weight: 700; margin: 6px 0; }
+  .dim { color: var(--dim); font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="top">
+    <button class="pill" id="tuning-btn"><span id="tuning-name">E Standard</span> ▾</button>
+    <button class="icon-btn" id="settings-btn" aria-label="Settings">⚙</button>
+  </div>
+  <div class="bar">
+    <button class="pm" id="ref-down" aria-label="Lower A4">−</button><span class="val" id="ref">A4 440</span><button class="pm" id="ref-up" aria-label="Raise A4">+</button>
+    <span class="spacer"></span>
+    <button class="pm" id="capo-down" aria-label="Capo down">−</button><span class="val" id="capo">No capo</span><button class="pm" id="capo-up" aria-label="Capo up">+</button>
+  </div>
+  <div class="bar">
+    <button class="chip" id="mode-needle">Needle</button><button class="chip" id="mode-strobe">Strobe</button>
+    <span class="spacer"></span>
+    <span class="lbl">Chime</span><label class="switch"><input type="checkbox" id="chime-main"><span></span></label>
+  </div>
+
+  <div id="start-box">
+    <button id="start">Start tuner</button>
+    <div id="start-msg">Your browser will ask to use the microphone – that's how it hears your guitar. Sound stays on your device.</div>
+  </div>
+
+  <div id="controls-locked" class="inactive" style="width:100%;display:flex;flex-direction:column;align-items:center">
+    <div id="readout">
+      <div><span id="note">–</span><span id="octave"></span></div>
+      <div id="status">Tap Start to begin</div>
+      <div id="cents">&nbsp;</div>
+      <div id="hz" hidden>&nbsp;</div>
+    </div>
+    <svg id="needle" viewBox="0 0 400 210"></svg>
+    <div id="strobe-box" hidden>
+      <canvas id="strobe"></canvas>
+      <div class="legend"><span>◀ flat</span><span>still = in tune</span><span>sharp ▶</span></div>
+    </div>
+    <div id="strings-area">
+      <div id="strings"></div>
+      <div id="hint">Tap a string to hear its note and lock to it</div>
+    </div>
+    <div class="actions">
+      <button class="outline" id="reset-ticks">Reset ticks</button>
+      <button class="outline" id="intonation-btn">Intonation check</button>
+    </div>
+  </div>
+</div>
+
+<!-- tuning picker -->
+<div class="sheet" id="picker" hidden>
+  <div class="card">
+    <header><h2>Tuning</h2><button data-close="picker">Close</button></header>
+    <div class="body" id="picker-list"></div>
+  </div>
+</div>
+
+<!-- custom tuning -->
+<div class="sheet" id="custom" hidden>
+  <div class="card">
+    <header><h2>Custom tuning</h2></header>
+    <div class="body">
+      <div class="dim">Notes from the lowest string to the highest, e.g. D A D G B E, Eb Ab Db Gb Bb Eb or C2 G2 C3 G3 C4 E4</div>
+      <input id="custom-input" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <div id="custom-msg"></div>
+    </div>
+    <div class="btns"><button data-close="custom">Cancel</button><button id="custom-use">Use</button></div>
+  </div>
+</div>
+
+<!-- settings -->
+<div class="sheet" id="settings" hidden>
+  <div class="card full">
+    <header><h2>Settings</h2><button data-close="settings">Done</button></header>
+    <div class="body">
+      <div class="group">Theme</div>
+      <div id="theme-list"></div>
+      <div id="custom-colours" hidden>
+        <label><input type="color" id="cc-bg">Background</label>
+        <label><input type="color" id="cc-panel">Panels</label>
+        <label><input type="color" id="cc-text">Text</label>
+        <label><input type="color" id="cc-accent">Accent</label>
+      </div>
+      <div class="group">In-tune chime</div>
+      <div class="setting"><span class="rt">Play a chime<small>Phones that can vibrate will buzz too</small></span><label class="switch"><input type="checkbox" id="sound-on"><span></span></label></div>
+      <div id="chime-list"></div>
+      <div class="group">Tuner</div>
+      <div class="setting"><span class="rt">Mic sensitivity<small>Play a string: the bar should pass the line. If room noise alone passes it, turn this down.</small></span></div>
+      <div class="meter"><div id="meter-fill"></div><div id="meter-gate"></div></div>
+      <div class="slider">Low<input type="range" id="sensitivity" min="0" max="1" step="0.01">High</div>
+      <div class="setting"><span class="rt">Show frequency<small>Shows the exact pitch in Hz under the cents</small></span><label class="switch"><input type="checkbox" id="show-hz"><span></span></label></div>
+      <div class="about">RigForge Tuner for the web. On Android you can also get the <a href="../tuner.html">app version</a>. Settings are saved in this browser.</div>
+    </div>
+  </div>
+</div>
+
+<!-- intonation check -->
+<div class="sheet" id="intonation" hidden>
+  <div class="card full">
+    <header><h2>Intonation check</h2><button data-close="intonation">Done</button></header>
+    <div class="body">
+      <div class="dim">Checks whether notes up the neck stay in tune. Tune the open strings first, then do each string.</div>
+      <div id="into-strings"></div>
+      <div class="step-card" id="into-steps">
+        <div class="dim" id="into-stepno">Step 1 of 2</div>
+        <div id="into-instr" style="margin-top:6px"></div>
+        <div id="into-live">Waiting for you to pick…</div>
+        <div class="progress"><div id="into-bar"></div></div>
+        <div class="dim" style="margin-top:6px">Let it ring steadily for a moment</div>
+        <div class="good" id="into-harm" style="margin-top:8px"></div>
+      </div>
+      <div class="step-card" id="into-result" hidden>
+        <div class="dim" id="into-detail"></div>
+        <div id="into-big"></div>
+        <div id="into-advice"></div>
+        <div class="dim" id="into-tip" style="margin-top:6px"></div>
+      </div>
+      <div class="actions" style="justify-content:flex-start">
+        <button class="outline" id="into-retry">Retry string</button>
+        <button class="outline" id="into-next" hidden>Next string</button>
+      </div>
+      <p class="dim" style="margin-top:18px">Adjust with the strings slackened a little, re-tune, and check again: small saddle moves make a big difference. Fresh strings give the most reliable results.</p>
+    </div>
+  </div>
+</div>
+
+<script src="tuner.js"></script>
+</body>
+</html>

@@ -12,7 +12,7 @@ Run the `RigForge-Setup-x.y.z.exe` file. If Windows shows *"Windows protected yo
 
 ## RigForge Tuner (Android)
 
-A free guitar tuner for Android phones – **[download page](https://theofficialev.github.io/rigforge-site/tuner.html)**.
+A free guitar tuner – an **[Android app](https://theofficialev.github.io/rigforge-site/tuner.html)**, plus a **[web version](https://theofficialev.github.io/rigforge-site/app/)** that works in any browser, including iPhone Safari.
 
 ## What you need
 
@@ -77,6 +77,7 @@ This repository holds the RigForge download website, published with GitHub Pages
 | `icon.png`, `favicon.png` | App icon |
 | `tuner.html` | The RigForge Tuner (Android) download page |
 | `tuner-version.json` | The tuner's newest version, APK link and screenshot list |
+| `app/` | The web version of the tuner (works offline and can be added to a phone's home screen). Bump `VERSION` in `app/sw.js` when you change it |
 | `downloads/` | The tuner APKs (served straight from GitHub Pages, so RigForge's releases stay separate) |
 | `tuner-icon.png`, `images/tuner-preview.jpg` | Tuner icon and link-preview image |
 

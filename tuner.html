@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>RigForge Tuner – Guitar tuner for Android</title>
+<title>RigForge Tuner – Guitar tuner for Android and iPhone</title>
 <meta name="description" content="A free guitar tuner for Android with strobe mode, capo, reference tones and an intonation check.">
 <link rel="icon" type="image/png" href="tuner-icon.png">
 
@@ -46,6 +46,10 @@
   .download:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,138,61,.35), inset 0 1px 0 rgba(255,255,255,.35); }
   .download svg { width: 22px; height: 22px; }
   .meta { color: var(--dim); font-size: 14px; margin-top: 12px; }
+  .web-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 24px; border-radius: 12px;
+             border: 1px solid var(--border); color: var(--text); text-decoration: none; font-weight: 600; background: var(--panel); }
+  .web-btn:hover { border-color: var(--accent); }
+  .web-btn svg { width: 20px; height: 20px; color: var(--accent); }
   .meta a { color: var(--dim); }
 
   .phones { display: flex; justify-content: center; gap: 20px; margin-top: 44px; flex-wrap: wrap; }
@@ -84,12 +88,17 @@
   <header>
     <img class="logo" src="tuner-icon.png" alt="RigForge Tuner icon">
     <h1>RigForge Tuner</h1>
-    <p class="tagline">A free guitar tuner for Android, with the same pitch detection as RigForge's tuner</p>
+    <p class="tagline">A free guitar tuner for Android and iPhone, with the same pitch detection as RigForge's tuner</p>
     <a class="download" id="download" href="downloads/RigForgeTuner-1.0.apk" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
       Download for Android
     </a>
     <div class="meta">Version <span id="ver">1.0</span> · Android 8.0 or newer · about 6 MB · <a href="#install">How to install</a></div>
+    <div><a class="web-btn" href="app/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+      Use it in your browser (iPhone &amp; more)
+    </a></div>
+    <div class="meta">No download needed · <a href="#iphone">Using it on iPhone</a></div>
   </header>
 
   <!-- Screenshots: drop phone screenshots into images/ and list them here -->
@@ -120,6 +129,17 @@
       <li>Tap <b>Install</b>. If Play Protect says it doesn't recognise the developer, tap <b>More details → Install anyway</b>.</li>
       <li>Open RigForge Tuner and allow the <b>microphone</b> when it asks – that's how it hears your guitar.</li>
     </ol>
+  </section>
+
+  <section id="iphone">
+    <h2>On iPhone or iPad</h2>
+    <p class="note">There's no App Store version, but the web version has the same tuner and works in Safari.</p>
+    <ol>
+      <li>Open <a href="app/">the web tuner</a> in <b>Safari</b> and tap <b>Start tuner</b>.</li>
+      <li>Tap <b>Allow</b> when Safari asks to use the microphone.</li>
+      <li>To keep it like an app: tap <b>Share</b> → <b>Add to Home Screen</b>. It then opens full-screen from its own icon and works without internet.</li>
+    </ol>
+    <p class="note" style="margin-top:12px">iPhones can't vibrate from a web page, so you'll just get the chime. If the chime or reference notes are quiet, turn the volume up while the tuner is open.</p>
   </section>
 
   <section>
