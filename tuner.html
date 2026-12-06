@@ -5,29 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>RigForge Tuner – Guitar tuner for Android and iPhone</title>
-<meta name="description" content="A free guitar tuner for Android with strobe mode, capo, reference tones and an intonation check.">
+<meta name="description" content="A free guitar tuner for Android and iPhone with strobe mode, capo, reference tones and an intonation check.">
 <link rel="icon" type="image/png" href="tuner-icon.png">
 
 <!-- link previews (Discord, WhatsApp, iMessage...) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="RigForge Tuner">
-<meta property="og:description" content="Guitar tuner for Android – strobe mode, capo, reference tones and an intonation check.">
+<meta property="og:description" content="Guitar tuner for Android and iPhone – strobe mode, capo, reference tones and an intonation check.">
 <meta property="og:url" content="https://theofficialev.github.io/rigforge-site/tuner.html">
 <meta property="og:image" content="https://theofficialev.github.io/rigforge-site/images/tuner-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ff8a3d">
+<meta name="theme-color" content="#e0a04a">
 
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="tuner">
+<body>
 <nav class="topbar">
   <div class="inner">
     <a class="brand" href="./"><img src="icon.png" alt=""><span>RigForge</span></a>
     <div class="links">
-      <a href="./">RigForge for Windows</a>
+      <a href="./">Windows app</a>
       <a class="current" href="tuner.html">Tuner</a>
+      <a href="#features">Features</a>
       <a href="#iphone">iPhone</a>
       <a href="#help">Help</a>
     </div>
@@ -54,7 +55,7 @@
   <!-- Screenshots: drop phone screenshots into images/ and list them here -->
   <div class="phones" id="phones" hidden></div>
 
-  <section>
+  <section id="features">
     <h2>What's inside</h2>
     <div class="grid">
       <div><b>Accurate tuning</b>YIN pitch detection with a steady needle that ignores the pick attack</div>
@@ -69,18 +70,6 @@
     </div>
   </section>
 
-  <section id="install">
-    <h2>Install</h2>
-    <p class="note">RigForge Tuner isn't on the Play Store, so Android asks you to allow it the first time.</p>
-    <ol>
-      <li>On your phone, tap <b>Download for Android</b> above. If your browser warns that the file might be harmful, choose <b>Download anyway</b>.</li>
-      <li>Open the downloaded <b>RigForgeTuner</b> file (from the notification, or your <b>Downloads</b>).</li>
-      <li>If Android says your browser isn't allowed to install apps, tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</li>
-      <li>Tap <b>Install</b>. If Play Protect says it doesn't recognise the developer, tap <b>More details → Install anyway</b>.</li>
-      <li>Open RigForge Tuner and allow the <b>microphone</b> when it asks – that's how it hears your guitar.</li>
-    </ol>
-  </section>
-
   <section id="iphone">
     <h2>On iPhone or iPad</h2>
     <p class="note">There's no App Store version, but the web version has the same tuner and works in Safari.</p>
@@ -92,19 +81,37 @@
     <p class="note" style="margin-top:12px">iPhones can't vibrate from a web page, so you'll just get the chime. If the chime or reference notes are quiet, turn the volume up while the tuner is open.</p>
   </section>
 
-  <section>
-    <h2>Using it</h2>
-    <ul>
-      <li>Pick your tuning at the top, then play a string – the tuner works out which string it is.</li>
-      <li><b>Tap a string</b> to hear its note and lock the tuner to it. Tap it again to go back to automatic.</li>
-      <li>Switch between <b>Needle</b> and <b>Strobe</b> under the tuning, and set a <b>capo</b> fret if you're using one.</li>
-      <li>The <b>⚙</b> button has themes, the chime sound, mic sensitivity and a frequency (Hz) readout.</li>
-      <li><b>Intonation check</b> at the bottom walks you through each string, one at a time.</li>
-    </ul>
-  </section>
-
   <section id="help">
-    <h2>Troubleshooting</h2>
+    <h2>Help</h2>
+    <details id="install">
+      <summary>Installing on Android</summary>
+      <p>RigForge Tuner isn't on the Play Store, so Android asks you to allow it the first time.</p>
+      <ol>
+        <li>On your phone, tap <b>Download for Android</b> above. If your browser warns that the file might be harmful, choose <b>Download anyway</b>.</li>
+        <li>Open the downloaded <b>RigForgeTuner</b> file (from the notification, or your <b>Downloads</b>).</li>
+        <li>If Android says your browser isn't allowed to install apps, tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</li>
+        <li>Tap <b>Install</b>. If Play Protect says it doesn't recognise the developer, tap <b>More details → Install anyway</b>.</li>
+        <li>Open RigForge Tuner and allow the <b>microphone</b> when it asks – that's how it hears your guitar.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Using it</summary>
+      <ul>
+        <li>Pick your tuning at the top, then play a string – the tuner works out which string it is.</li>
+        <li><b>Tap a string</b> to hear its note and lock the tuner to it. Tap it again to go back to automatic.</li>
+        <li>Switch between <b>Needle</b> and <b>Strobe</b> under the tuning, and set a <b>capo</b> fret if you're using one.</li>
+        <li>The <b>⚙</b> button has themes, the chime sound, mic sensitivity and a frequency (Hz) readout.</li>
+        <li><b>Intonation check</b> at the bottom walks you through each string, one at a time.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Updating &amp; privacy</summary>
+      <ul>
+        <li>To update, download the newest version here and install it over the top – your settings are kept.</li>
+        <li>The microphone is only used while the app is open, and the sound is analysed on your phone. Nothing is recorded, stored or sent anywhere – the app doesn't even have internet access.</li>
+      </ul>
+    </details>
+    <h3>Troubleshooting</h3>
     <details>
       <summary>"App not installed"</summary>
       <p>If you had a test version of the tuner installed before, uninstall it first, then install this one. Also check your phone has some free storage.</p>
@@ -123,15 +130,7 @@
     </details>
   </section>
 
-  <section>
-    <h2>Updating &amp; privacy</h2>
-    <ul>
-      <li>To update, download the newest version here and install it over the top – your settings are kept.</li>
-      <li>The microphone is only used while the app is open, and the sound is analysed on your phone. Nothing is recorded, stored or sent anywhere – the app doesn't even have internet access.</li>
-    </ul>
-  </section>
-
-  <footer>RigForge Tuner · personal project · <a href="./">RigForge for Windows</a></footer>
+  <footer>RigForge · personal project · <a href="./">Windows app</a> · <a href="tuner.html">Tuner</a> · <a href="app/">Web tuner</a></footer>
 </main>
 
 <script>
@@ -152,6 +151,13 @@
       }
     })
     .catch(() => {});
+
+  // Links to a collapsed Help item (e.g. #install) open it
+  function openFromHash() {
+    const el = location.hash && document.querySelector(location.hash);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  addEventListener('hashchange', openFromHash); openFromHash();
 </script>
 </body>
 </html>

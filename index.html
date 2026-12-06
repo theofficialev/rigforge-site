@@ -198,7 +198,7 @@
     </details>
   </section>
 
-  <footer>RigForge · personal project</footer>
+  <footer>RigForge · personal project · <a href="./">Windows app</a> · <a href="tuner.html">Tuner</a> · <a href="app/">Web tuner</a></footer>
 </main>
 
 <script>
@@ -230,6 +230,13 @@
     const open = document.getElementById('preset-table').classList.toggle('open');
     e.target.textContent = open ? 'Show fewer' : 'Show all 20 presets';
   });
+
+  // Links to a collapsed Help item (e.g. #install) open it
+  function openFromHash() {
+    const el = location.hash && document.querySelector(location.hash);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  addEventListener('hashchange', openFromHash); openFromHash();
 </script>
 </body>
 </html>

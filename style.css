@@ -4,7 +4,6 @@
   --bg: #0f1114; --panel: #171a1f; --border: #262a31; --text: #e4e7eb;
   --dim: #8a919b; --accent: #e0a04a; --accent-dark: #b97a2a; --glow: 224,160,74;
 }
-body.tuner { --accent: #ff9a40; --accent-dark: #e0702a; --glow: 255,138,61; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--bg); }
 body {
@@ -145,3 +144,5 @@ tr:last-child td { border-bottom: 0; }
 @media (max-width: 520px) { .tuner-actions { padding-left: 0; } .tuner-actions a { flex: 1; justify-content: center; } }
 
 footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 40px; }
+footer a { color: var(--dim); }
+footer a:hover { color: var(--text); }
