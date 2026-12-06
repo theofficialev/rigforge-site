@@ -100,6 +100,16 @@
   .also .go { color: var(--accent); font-weight: 600; white-space: nowrap; }
   .also:hover .go { text-decoration: underline; }
   @media (max-width: 520px) { .also .go { display: none; } }
+  .tuner-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; padding-left: 82px; }
+  .tuner-actions a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 10px;
+                     font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .12s ease; }
+  .tuner-actions a:hover { transform: translateY(-1px); }
+  .tuner-actions svg { width: 18px; height: 18px; }
+  .tuner-actions .primary { background: linear-gradient(180deg, var(--accent), var(--accent-dark)); color: #1a1206;
+                            box-shadow: 0 6px 18px rgba(224,160,74,.22), inset 0 1px 0 rgba(255,255,255,.35); }
+  .tuner-actions .secondary { border: 1px solid var(--border); color: var(--text); background: #1c2026; }
+  .tuner-actions .secondary:hover { border-color: var(--accent); }
+  @media (max-width: 520px) { .tuner-actions { padding-left: 0; } .tuner-actions a { flex: 1; justify-content: center; } }
   footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 40px; }
 </style>
 </head>
@@ -134,8 +144,15 @@
     <a class="also" href="tuner.html">
       <img src="tuner-icon.png" alt="RigForge Tuner icon">
       <div class="t"><b>New: RigForge Tuner for Android &amp; iPhone</b><span>A free phone tuner with strobe mode, capo, reference tones and an intonation check – as an Android app or in your browser.</span></div>
-      <div class="go">Get it →</div>
+      <div class="go">Details →</div>
     </a>
+    <div class="tuner-actions">
+      <a class="primary" href="app/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+        Open web tuner
+      </a>
+      <a class="secondary" href="tuner.html">Get the Android app</a>
+    </div>
   </section>
 
   <section>
