@@ -19,101 +19,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e0a04a">
 
-<style>
-  :root {
-    --bg: #0f1114; --panel: #171a1f; --border: #262a31; --text: #e4e7eb;
-    --dim: #8a919b; --accent: #e0a04a; --accent-dark: #b97a2a;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: radial-gradient(1200px 600px at 50% -10%, #1f232a 0%, var(--bg) 60%);
-    color: var(--text); font: 16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif;
-  }
-  main { max-width: 960px; margin: 0 auto; padding: 56px 24px 72px; }
-  header { text-align: center; }
-  header .logo { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 12px 40px rgba(0,0,0,.55); }
-  h1 { font-size: 44px; letter-spacing: .02em; margin: 18px 0 4px; }
-  .tagline { color: var(--dim); font-size: 18px; margin: 0; }
-  .download {
-    display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; padding: 16px 30px;
-    background: linear-gradient(180deg, var(--accent), var(--accent-dark)); color: #1a1206;
-    font-weight: 700; font-size: 18px; text-decoration: none; border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(224,160,74,.25), inset 0 1px 0 rgba(255,255,255,.35);
-    transition: transform .12s ease, box-shadow .12s ease;
-  }
-  .download:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(224,160,74,.35), inset 0 1px 0 rgba(255,255,255,.35); }
-  .download svg { width: 22px; height: 22px; }
-  .meta { color: var(--dim); font-size: 14px; margin-top: 12px; }
-  .meta a { color: var(--dim); }
-
-  figure { margin: 0; }
-  .shot { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border);
-          box-shadow: 0 20px 60px rgba(0,0,0,.5); }
-  .hero { margin-top: 44px; }
-  .gallery { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-top: 16px; align-items: start; }
-  figcaption { color: var(--dim); font-size: 14px; margin-top: 8px; text-align: center; }
-  @media (max-width: 700px) { .gallery { grid-template-columns: 1fr; } h1 { font-size: 36px; } }
-
-  section {
-    margin-top: 32px; background: var(--panel); border: 1px solid var(--border);
-    border-radius: 14px; padding: 24px 28px;
-  }
-  h2 { font-size: 20px; margin: 0 0 12px; }
-  ol, ul { margin: 0; padding-left: 22px; }
-  li { margin: 6px 0; }
-  li::marker { color: var(--accent); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 24px; }
-  .grid div { color: var(--dim); }
-  .grid b { color: var(--text); display: block; }
-  kbd {
-    background: #22262d; border: 1px solid #333842; border-bottom-width: 2px; border-radius: 5px;
-    padding: 1px 6px; font: 13px/1.4 ui-monospace, Consolas, monospace; color: var(--text);
-  }
-  a { color: var(--accent); }
-
-  .release-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .release-date { color: var(--dim); font-size: 14px; }
-  #notes { white-space: pre-line; color: var(--dim); margin: 4px 0 12px; }
-
-  details { border-top: 1px solid var(--border); padding: 10px 0; }
-  details:first-of-type { border-top: 0; padding-top: 0; }
-  summary { cursor: pointer; font-weight: 600; list-style: none; }
-  summary::-webkit-details-marker { display: none; }
-  summary::before { content: "▸"; color: var(--accent); display: inline-block; width: 18px; transition: transform .15s; }
-  details[open] summary::before { transform: rotate(90deg); }
-  details p, details ul { color: var(--dim); margin: 8px 0 4px 18px; }
-
-  .note { color: var(--dim); margin: 0 0 12px; }
-  .note.small { font-size: 13px; margin: 12px 0 0; }
-  .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 15px; }
-  th { text-align: left; color: var(--text); font-weight: 600; padding: 6px 10px 8px 0; border-bottom: 1px solid var(--border); }
-  td { color: var(--dim); padding: 7px 10px 7px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
-  td:first-child { color: var(--text); white-space: nowrap; font-weight: 600; }
-  tr:last-child td { border-bottom: 0; }
-
-  .also { display: flex; align-items: center; gap: 18px; text-decoration: none; color: var(--text); }
-  .also img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,.45); flex: none; }
-  .also .t { flex: 1; }
-  .also b { display: block; font-size: 18px; }
-  .also span { color: var(--dim); }
-  .also .go { color: var(--accent); font-weight: 600; white-space: nowrap; }
-  .also:hover .go { text-decoration: underline; }
-  @media (max-width: 520px) { .also .go { display: none; } }
-  .tuner-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; padding-left: 82px; }
-  .tuner-actions a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 10px;
-                     font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .12s ease; }
-  .tuner-actions a:hover { transform: translateY(-1px); }
-  .tuner-actions svg { width: 18px; height: 18px; }
-  .tuner-actions .primary { background: linear-gradient(180deg, var(--accent), var(--accent-dark)); color: #1a1206;
-                            box-shadow: 0 6px 18px rgba(224,160,74,.22), inset 0 1px 0 rgba(255,255,255,.35); }
-  .tuner-actions .secondary { border: 1px solid var(--border); color: var(--text); background: #1c2026; }
-  .tuner-actions .secondary:hover { border-color: var(--accent); }
-  @media (max-width: 520px) { .tuner-actions { padding-left: 0; } .tuner-actions a { flex: 1; justify-content: center; } }
-  footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 40px; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="topbar">
+  <div class="inner">
+    <a class="brand" href="./"><img src="icon.png" alt=""><span>RigForge</span></a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#presets">Presets</a>
+      <a href="tuner.html">Tuner</a>
+      <a href="#help">Help</a>
+    </div>
+    <a class="cta" id="nav-download" href="https://github.com/theofficialev/rigforge-site/releases/latest">Download</a>
+  </div>
+</nav>
 <main>
   <header>
     <img class="logo" src="icon.png" alt="RigForge icon">
@@ -164,7 +84,7 @@
     <a href="https://github.com/theofficialev/rigforge-site/releases">All versions and older downloads</a>
   </section>
 
-  <section>
+  <section id="features">
     <h2>What's inside</h2>
     <div class="grid">
       <div><b>36 modelled pedals</b>Drives, fuzzes, modulation, delays, wah, pitch, EQ and reverbs</div>
@@ -180,7 +100,7 @@
     <h2>Factory presets</h2>
     <p class="note">Twenty ready-made sounds to start from. Hover over the preset name in the app to see these notes too.</p>
     <div class="table-wrap">
-      <table>
+      <table class="collapsible" id="preset-table">
         <tr><th>Preset</th><th>Sound</th><th>Inspired by</th></tr>
         <tr><td>01 Clean Shimmer</td><td>Sparkly clean tone with chorus, delay and a big reverb.</td><td></td></tr>
         <tr><td>02 Blues Drive</td><td>Mid-boost overdrive into a lightly crunchy amp.</td><td>Classic blues rock</td></tr>
@@ -204,6 +124,7 @@
         <tr><td>20 Brown Sound</td><td>Phaser into a cranked British amp with plate reverb.</td><td>Eddie Van Halen</td></tr>
       </table>
     </div>
+    <button class="show-more" id="show-presets" type="button">Show all 20 presets</button>
     <p class="note small">Artist and song names are only used to describe the style each preset aims for. RigForge isn't affiliated with or endorsed by any of them.</p>
   </section>
 
@@ -217,26 +138,32 @@
     </ul>
   </section>
 
-  <section>
-    <h2>Install</h2>
-    <ol>
-      <li>Run the <b>RigForge Setup</b> file you downloaded. If your browser says the file isn't commonly downloaded, choose <b>Keep</b>.</li>
-      <li>If Windows shows "Windows protected your PC", click <b>More info</b> → <b>Run anyway</b> (the app isn't code-signed).</li>
-      <li>Follow the installer. Leave <b>Install the VST3 plugin</b> ticked if you want to use RigForge in a DAW.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>First time you open it</h2>
-    <ol>
-      <li>Go to <b>Options → Audio Settings</b> and choose your audio interface – use its <b>ASIO</b> driver if it has one, for the lowest delay.</li>
-      <li>Untick <b>Mute audio input</b> (only with headphones or monitors, to avoid feedback).</li>
-      <li>Click <b>Auto</b> next to <b>IN</b> in the top bar and play for six seconds to set your input level.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>Troubleshooting</h2>
+  <section id="help">
+    <h2>Help</h2>
+    <details>
+      <summary>Installing</summary>
+      <ol>
+        <li>Run the <b>RigForge Setup</b> file you downloaded. If your browser says the file isn't commonly downloaded, choose <b>Keep</b>.</li>
+        <li>If Windows shows "Windows protected your PC", click <b>More info</b> → <b>Run anyway</b> (the app isn't code-signed).</li>
+        <li>Follow the installer. Leave <b>Install the VST3 plugin</b> ticked if you want to use RigForge in a DAW.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>First time you open it</summary>
+      <ol>
+        <li>Go to <b>Options → Audio Settings</b> and choose your audio interface – use its <b>ASIO</b> driver if it has one, for the lowest delay.</li>
+        <li>Untick <b>Mute audio input</b> (only with headphones or monitors, to avoid feedback).</li>
+        <li>Click <b>Auto</b> next to <b>IN</b> in the top bar and play for six seconds to set your input level.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Updating &amp; uninstalling</summary>
+      <ul>
+        <li>RigForge checks for updates when it starts and offers to install them for you. You can also download the latest Setup here and run it – it installs over the old version.</li>
+        <li>Uninstall from <b>Settings → Apps</b>. Your presets are kept.</li>
+      </ul>
+    </details>
+    <h3>Troubleshooting</h3>
     <details>
       <summary>I can't hear anything</summary>
       <ul>
@@ -271,14 +198,6 @@
     </details>
   </section>
 
-  <section>
-    <h2>Updating &amp; uninstalling</h2>
-    <ul>
-      <li>RigForge checks for updates when it starts and offers to install them for you. You can also download the latest Setup here and run it – it installs over the old version.</li>
-      <li>Uninstall from <b>Settings → Apps</b>. Your presets are kept.</li>
-    </ul>
-  </section>
-
   <footer>RigForge · personal project</footer>
 </main>
 
@@ -288,6 +207,7 @@
     .then(r => r.json())
     .then(v => {
       document.getElementById('download').href = v.url;
+      document.getElementById('nav-download').href = v.url;
       document.getElementById('ver').textContent = v.version;
       if (v.notes) document.getElementById('notes').textContent = v.notes;
       document.getElementById('release-title').textContent = "What's new in " + v.version;
@@ -304,6 +224,12 @@
           'Released ' + new Date(rel.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
     })
     .catch(() => {});
+
+  // Presets table: show the first six, the rest on request
+  document.getElementById('show-presets').addEventListener('click', e => {
+    const open = document.getElementById('preset-table').classList.toggle('open');
+    e.target.textContent = open ? 'Show fewer' : 'Show all 20 presets';
+  });
 </script>
 </body>
 </html>
