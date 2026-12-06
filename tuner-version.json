@@ -3,8 +3,9 @@
   "url": "downloads/RigForgeTuner-1.0.apk",
   "notes": "First release: tuner with strobe mode, capo, reference tones, tuned-string ticks, intonation check and themes.",
   "screenshots": [
-    { "src": "images/tuner-1.jpg", "alt": "Needle tuner with every string ticked off" },
+    { "src": "images/tuner-1.jpg", "alt": "Needle tuner" },
     { "src": "images/tuner-2.jpg", "alt": "Strobe mode" },
-    { "src": "images/tuner-3.jpg", "alt": "Settings with colour themes and chime sounds" }
+    { "src": "images/tuner-3.jpg", "alt": "Tuning list with custom, standard, drop and open tunings" },
+    { "src": "images/tuner-4.jpg", "alt": "Settings with colour themes and chime sounds" }
   ]
 }

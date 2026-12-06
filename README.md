@@ -26,7 +26,7 @@ A free guitar tuner – an **[Android app](https://theofficialev.github.io/rigfo
 - **36 modelled pedals** – drives, fuzzes, modulation, delays, wah, pitch, EQ and reverbs
 - **Amps & cabs** – 7 amp models, dual cab with IR loading, Neural Amp Modeler captures
 - **Pedalboard** – drag to reorder, auto-fitting rows, zoom, undo / redo
-- **Practice tools** – tuner, backing-track player with slow-down and A/B looping, drum patterns and metronome
+- **Practice tools** – tuner with Drop D, open and custom tunings, backing-track player with slow-down and A/B looping, drum patterns and metronome
 - **20 presets** – factory sounds inspired by famous players, plus favourites and your own saved rigs
 - **Stereo output, VST3 plugin and automatic update checks**
 

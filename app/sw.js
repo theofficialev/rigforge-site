@@ -1,6 +1,6 @@
 // Keeps the tuner working offline once it has been opened.
 // Bump VERSION whenever you change the app's files, so phones pick up the new version.
-const VERSION = 'tuner-web-1.0.1';
+const VERSION = 'tuner-web-1.0.2';
 const FILES = ['./', 'index.html', 'tuner.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
