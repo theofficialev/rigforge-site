@@ -10,6 +10,10 @@
 
 Run the `RigForge-Setup-x.y.z.exe` file. If Windows shows *"Windows protected your PC"*, click **More info → Run anyway** – the app isn't code-signed.
 
+## RigForge Tuner (Android)
+
+A free guitar tuner for Android phones – **[download page](https://theofficialev.github.io/rigforge-site/tuner.html)**.
+
 ## What you need
 
 - Windows 10 or 11 (64-bit)
@@ -71,6 +75,10 @@ This repository holds the RigForge download website, published with GitHub Pages
 | `version.json` | The newest version number, download link and release notes. Installed copies of RigForge read this on startup to offer updates |
 | `images/` | Screenshots and the link-preview image |
 | `icon.png`, `favicon.png` | App icon |
+| `tuner.html` | The RigForge Tuner (Android) download page |
+| `tuner-version.json` | The tuner's newest version, APK link and screenshot list |
+| `downloads/` | The tuner APKs (served straight from GitHub Pages, so RigForge's releases stay separate) |
+| `tuner-icon.png`, `images/tuner-preview.jpg` | Tuner icon and link-preview image |
 
 ### Publishing a new version
 
@@ -79,6 +87,14 @@ This repository holds the RigForge download website, published with GitHub Pages
 3. Commit and push the updated `version.json`.
 
 The tag must match the version exactly, because `version.json` links to `releases/download/v<version>/RigForge-Setup-<version>.exe`.
+
+### Publishing a new tuner version
+
+1. In the RigForgeTuner project, bump `versionCode` and `versionName` in `app/build.gradle.kts`, then **Build → Generate Signed App Bundle or APK → APK → release**, signed with the same `rigforge-tuner` key.
+2. Copy `app-release.apk` here as `downloads/RigForgeTuner-<version>.apk`.
+3. Update `version` and `url` in `tuner-version.json`, then commit and push.
+
+Don't create a GitHub release for the tuner in this repo: RigForge's download button and update check use the latest release.
 
 ---
 

@@ -92,6 +92,14 @@
   td:first-child { color: var(--text); white-space: nowrap; font-weight: 600; }
   tr:last-child td { border-bottom: 0; }
 
+  .also { display: flex; align-items: center; gap: 18px; text-decoration: none; color: var(--text); }
+  .also img { width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 6px 20px rgba(0,0,0,.45); flex: none; }
+  .also .t { flex: 1; }
+  .also b { display: block; font-size: 18px; }
+  .also span { color: var(--dim); }
+  .also .go { color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .also:hover .go { text-decoration: underline; }
+  @media (max-width: 520px) { .also .go { display: none; } }
   footer { text-align: center; color: var(--dim); font-size: 13px; margin-top: 40px; }
 </style>
 </head>
@@ -121,6 +129,14 @@
       <figcaption>Pedals laid out like the real thing, plus amp heads and cabs</figcaption>
     </figure>
   </div>
+
+  <section>
+    <a class="also" href="tuner.html">
+      <img src="tuner-icon.png" alt="RigForge Tuner icon">
+      <div class="t"><b>New: RigForge Tuner for Android</b><span>A free phone tuner with strobe mode, capo, reference tones and an intonation check.</span></div>
+      <div class="go">Get it →</div>
+    </a>
+  </section>
 
   <section>
     <div class="release-head">
