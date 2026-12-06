@@ -33,6 +33,9 @@
   .pill { border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; color: var(--accent); }
   #tuning-btn { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
   .icon-btn { font-size: 26px; width: 44px; height: 44px; color: var(--accent); }
+  .back-btn { display: flex; align-items: center; justify-content: center; flex: none; text-decoration: none; color: var(--dim); }
+  .back-btn svg { width: 24px; height: 24px; }
+  .back-btn:hover, .back-btn:active { color: var(--accent); }
   .bar { display: flex; width: 100%; align-items: center; margin-top: 6px; }
   .bar .pm { width: 40px; height: 40px; font-size: 22px; color: var(--accent); }
   .bar .val { font-size: 15px; min-width: 64px; text-align: center; }
@@ -142,6 +145,7 @@
 <body>
 <div id="app">
   <div class="top">
+    <a class="icon-btn back-btn" href="../tuner.html" aria-label="Back to the RigForge website" title="Back to the RigForge website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
     <button class="pill" id="tuning-btn"><span id="tuning-name">E Standard</span> ▾</button>
     <button class="icon-btn" id="settings-btn" aria-label="Settings">⚙</button>
   </div>
